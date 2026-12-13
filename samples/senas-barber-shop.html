@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sena's Barber Shop sample site</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1418);--ink:light-dark(#111619,#eef3f6);--red:#c8102e;--blue:light-dark(#1f5f8b,#6fb0dc);--field:light-dark(#e8f1f7,#16222b);--muted:light-dark(#4d5a62,#b4c2ca)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .35em}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:8px 16px}
+.note a{font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--red);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding:8px max(5vw,16px)}
+nav b{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:26px}
+nav div{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--field)}
+.hero h1{font-size:clamp(44px,7vw,80px)}
+.hero p{font-size:19px;max-width:36ch;margin:0 0 22px}
+.since{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:4px 12px;border-radius:4px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--red);color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+.stripe{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:translateY(-48px)}}
+@media(prefers-reduced-motion:reduce){.stripe{animation:none}}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:18px}
+.svc div{border-top:6px solid var(--blue);padding-top:14px}
+.svc p{margin:0;color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+.hrs{background:var(--red);color:#fff}
+.hrs .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}
+.hrs .d{background:rgba(255,255,255,.12);border-radius:8px;padding:12px 10px;text-align:center}
+.hrs .d b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:26px}
+.hrs .d.off{background:transparent;border:2px dashed rgba(255,255,255,.5)}
+.hrs .small{color:#ffe3e7}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.tl div{border-left:4px solid var(--red);padding-left:14px}
+.tl b{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:34px;color:var(--blue);display:block}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);background:var(--field)}
+.visit dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0}
+.visit dt{font-weight:700}.visit dd{margin:0}
+footer{background:#111619;color:#eef3f6;font-size:14px}
+footer p{margin:4px 0}
+@media(max-width:820px){.hero,.visit{grid-template-columns:minmax(0,1fr)}.hrs .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.svc,.tl{grid-template-columns:minmax(0,1fr)}.hrs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="note">Sample design by <a href="https://kingxkoji.github.io/">Keirston Artis</a> — not the official site of Sena's Barber Shop.</div>
+<nav aria-label="Main">
+  <b>Sena's Barber Shop</b>
+  <div><a href="#services">Services</a><a href="#hours">Hours</a><a href="#story">Our story</a><a href="tel:+15087529803">(508) 752-9803</a></div>
+</nav>
+
+<header class="band hero">
+  <div>
+    <span class="since">Since 1953</span>
+    <h1>A Worcester barbershop, three generations deep.</h1>
+    <p>Classic cuts, beard trims and head shaves from a family shop that started on Grafton Hill and still knows its regulars by name.</p>
+    <a class="btn" href="tel:+15087529803">Call to book · (508) 752-9803</a>
+  </div>
+  <svg viewBox="0 0 560 440" role="img" aria-label="Drawing of a classic barber chair beside a striped barber pole">
+    <defs>
+      <clipPath id="pole"><rect x="64" y="70" width="56" height="250" rx="10"/></clipPath>
+      <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd8de"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa7af"/></linearGradient>
+      <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8283f"/><stop offset="1" stop-color="#a50e24"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce9f2"/></linearGradient>
+    </defs>
+    <rect width="560" height="440" fill="url(#wall)"/>
+    <rect x="200" y="40" width="300" height="150" rx="12" fill="#c9dbe7"/><rect x="212" y="52" width="276" height="126" rx="8" fill="#eef5fa"/>
+    <path d="M212 160 L300 70 L330 100 L370 60 L488 178 H212Z" fill="#dbe8f1"/>
+    <rect x="0" y="360" width="560" height="80" fill="#1f2a31"/>
+    <g fill="#2d3b44"><rect x="0" y="360" width="40" height="40"/><rect x="80" y="360" width="40" height="40"/><rect x="160" y="360" width="40" height="40"/><rect x="240" y="360" width="40" height="40"/><rect x="320" y="360" width="40" height="40"/><rect x="400" y="360" width="40" height="40"/><rect x="480" y="360" width="40" height="40"/><rect x="40" y="400" width="40" height="40"/><rect x="120" y="400" width="40" height="40"/><rect x="200" y="400" width="40" height="40"/><rect x="280" y="400" width="40" height="40"/><rect x="360" y="400" width="40" height="40"/><rect x="440" y="400" width="40" height="40"/><rect x="520" y="400" width="40" height="40"/></g>
+    <rect x="56" y="54" width="72" height="20" rx="8" fill="url(#chrome)"/>
+    <rect x="56" y="316" width="72" height="20" rx="8" fill="url(#chrome)"/>
+    <g clip-path="url(#pole)">
+      <rect x="64" y="70" width="56" height="250" fill="#fff"/>
+      <g class="stripe">
+        <path d="M40 60 L140 10 V34 L40 84Z M40 108 L140 58 V82 L40 132Z M40 156 L140 106 V130 L40 180Z M40 204 L140 154 V178 L40 228Z M40 252 L140 202 V226 L40 276Z M40 300 L140 250 V274 L40 324Z M40 348 L140 298 V322 L40 372Z" fill="#c8102e"/>
+        <path d="M40 84 L140 34 V46 L40 96Z M40 180 L140 130 V142 L40 192Z M40 276 L140 226 V238 L40 288Z M40 372 L140 322 V334 L40 384Z" fill="#1f5f8b"/>
+      </g>
+      <rect x="64" y="70" width="14" height="250" fill="#fff" opacity=".35"/>
+    </g>
+    <ellipse cx="350" cy="364" rx="120" ry="14" fill="#0e1418" opacity=".5"/>
+    <rect x="320" y="310" width="60" height="44" rx="6" fill="url(#chrome)"/>
+    <ellipse cx="350" cy="356" rx="80" ry="12" fill="#9aa7af"/>
+    <rect x="270" y="250" width="170" height="54" rx="18" fill="url(#leather)"/>
+    <rect x="300" y="120" width="110" height="140" rx="24" fill="url(#leather)"/>
+    <rect x="322" y="96" width="66" height="34" rx="14" fill="#b3112a"/>
+    <rect x="254" y="226" width="40" height="16" rx="8" fill="url(#chrome)"/><rect x="416" y="226" width="40" height="16" rx="8" fill="url(#chrome)"/>
+    <rect x="262" y="240" width="12" height="30" fill="#9aa7af"/><rect x="436" y="240" width="12" height="30" fill="#9aa7af"/>
+    <path d="M286 300 L262 336 H300 Z" fill="#9aa7af"/>
+    <rect x="300" y="120" width="18" height="140" rx="9" fill="#e85a6e" opacity=".5"/>
+  </svg>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <div class="svc">
+      <div><h3>Men's haircut</h3><p>Classic and modern cuts, done the way you like them every visit.</p></div>
+      <div><h3>Beard trim</h3><p>Shape-ups and tidy trims to keep your beard sharp.</p></div>
+      <div><h3>Head shave</h3><p>A clean, smooth shave, start to finish.</p></div>
+    </div>
+    <p class="small">Prices would be listed here once the shop shares them.</p>
+  </div>
+</section>
+
+<section class="band hrs" id="hours">
+  <div class="wrap">
+    <h2>Hours</h2>
+    <div class="grid" id="hgrid"></div>
+    <p class="small">Weekend hours: please call. Hours shown as last listed online — call to confirm.</p>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap">
+    <h2>Seventy years of Worcester haircuts</h2>
+    <p>Peter Sena opened the shop on Grafton Hill in 1953 and cut hair there until he was 85. His brothers took their turns in the chair, too. Today his daughter, Brenda Tomasetta, carries the family name forward from a new home on Massasoit Road.</p>
+    <div class="tl">
+      <div><b>1951</b>Peter Sena starts cutting hair at the Grafton Hill shop.</div>
+      <div><b>1953</b>He opens Sena's Barbershop at 292 Grafton St.</div>
+      <div><b>1979</b>Brenda Tomasetta becomes his partner.</div>
+      <div><b>Today</b>Sena's continues at 317 Massasoit Rd, sharing space with Studio C Hair Artistry.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band visit" id="visit">
+  <div>
+    <h2>Visit the shop</h2>
+    <dl>
+      <dt>Address</dt><dd>317 Massasoit Rd, Worcester, MA 01604</dd>
+      <dt>Phone</dt><dd><a href="tel:+15087529803">(508) 752-9803</a></dd>
+    </dl>
+  </div>
+  <div>
+    <h2>Book a chair</h2>
+    <p>Call ahead to grab a time that works for you.</p>
+    <a class="btn" href="tel:+15087529803">Call (508) 752-9803</a>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p><strong>Sena's Barber Shop</strong> · 317 Massasoit Rd, Worcester, MA 01604 · (508) 752-9803</p>
+    <p>Sample design by <a href="https://kingxkoji.github.io/">Keirston Artis</a> — not the official site. Built as a free preview for the business to review.</p>
+  </div>
+</footer>
+<script>
+{
+  const days=[["Mon","Closed"],["Tue","9–7"],["Wed","9–5"],["Thu","9–5"],["Fri","9–5"],["Sat","Call"],["Sun","Call"]];
+  document.getElementById('hgrid').innerHTML=days.map(([d,h])=>`<div class="d${h==='Closed'?' off':''}"><b>${d}</b>${h}</div>`).join('');
+}
+</script>
+</body>
+</html>

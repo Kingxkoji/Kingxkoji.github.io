@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenmore Diner sample site</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1c1416,#f6eff0);--red:#b3122a;--redd:light-dark(#8f0e21,#d23a50);--mint:light-dark(#d9f1e6,#1d3a30);--mintink:light-dark(#0f3d2c,#c9f0de);--soft:light-dark(#f4f1f1,#211a1c);--muted:light-dark(#5b4f52,#c7b9bc)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:8px 16px}
+.note a{font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
+nav b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:22px;letter-spacing:.5px}
+nav div{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{text-decoration:none;font-weight:600;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+nav a:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero p{font-size:19px;max-width:34ch;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:#fff;color:#8f0e21}
+.btn.o{background:transparent;color:#fff;border:2px solid #fff}
+.hero svg{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--mint);color:var(--mintink)}
+.facts div{font-size:15px}
+.facts strong{display:block;font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:clamp(22px,3vw,30px);line-height:1.1;margin-bottom:4px}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:20px}
+.menu section{border-top:6px solid var(--red);padding-top:16px}
+.menu ul{padding-left:1.1em;margin:0}
+.menu li{margin-bottom:6px}
+.small{font-size:14px;color:var(--muted)}
+.story{background:var(--soft)}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.tl div{border-left:4px solid var(--red);padding-left:14px}
+.tl b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:28px;color:var(--redd);display:block}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.visit dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0}
+.visit dt{font-weight:700}
+.visit dd{margin:0}
+footer{background:#1c1416;color:#f6eff0;font-size:14px}
+footer p{margin:4px 0}
+@media(max-width:800px){.hero,.visit{grid-template-columns:minmax(0,1fr)}.menu,.tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.menu,.tl{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="note">Sample design by <a href="https://kingxkoji.github.io/">Keirston Artis</a> — not the official site of Kenmore Diner.</div>
+<nav aria-label="Main">
+  <b>Kenmore Diner</b>
+  <div><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a><a href="tel:+15087925125">(508) 792-5125</a></div>
+</nav>
+
+<header class="band hero">
+  <div>
+    <h1>Breakfast all day, under the 290.</h1>
+    <p>A Worcester lunch-car diner on Franklin Street since 1965. Pull up a stool at the counter or grab a table.</p>
+    <div class="btns"><a class="btn" href="tel:+15087925125">Call (508) 792-5125</a><a class="btn o" href="#visit">Directions &amp; parking</a></div>
+  </div>
+  <svg viewBox="0 0 640 420" role="img" aria-label="Drawing of a lunch-car diner beneath an elevated highway at sunrise">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3a1"/><stop offset="1" stop-color="#ffe3c4"/></linearGradient>
+      <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset="1" stop-color="#b9c2c7"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c9"/><stop offset="1" stop-color="#ffcf6e"/></linearGradient>
+    </defs>
+    <rect width="640" height="420" fill="url(#sky)"/>
+    <circle cx="500" cy="150" r="48" fill="#fff6e0" opacity=".9"/>
+    <path d="M0 210 Q120 190 220 205 T460 200 T640 196 V420 H0Z" fill="#f2b9a6" opacity=".6"/>
+    <rect x="0" y="40" width="640" height="34" fill="#7d6f73"/>
+    <rect x="0" y="74" width="640" height="10" fill="#5e5256"/>
+    <rect x="60" y="84" width="26" height="250" fill="#8b7e82"/><rect x="60" y="84" width="8" height="250" fill="#a69a9d"/>
+    <rect x="560" y="84" width="26" height="250" fill="#8b7e82"/><rect x="560" y="84" width="8" height="250" fill="#a69a9d"/>
+    <rect x="0" y="332" width="640" height="88" fill="#4a3f42"/>
+    <ellipse cx="320" cy="340" rx="250" ry="14" fill="#2c2427" opacity=".5"/>
+    <rect x="110" y="190" width="420" height="140" rx="26" fill="url(#steel)"/>
+    <path d="M110 216 Q110 170 160 166 H480 Q530 170 530 216 Z" fill="#b3122a"/>
+    <rect x="150" y="172" width="340" height="34" rx="6" fill="#fff"/>
+    <text x="320" y="197" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="24" fill="#b3122a">KENMORE DINER</text>
+    <rect x="110" y="296" width="420" height="14" fill="#b3122a"/>
+    <rect x="110" y="310" width="420" height="20" rx="4" fill="#d9f1e6"/>
+    <g fill="url(#glass)" stroke="#8d989e" stroke-width="3">
+      <rect x="140" y="226" width="52" height="56" rx="6"/><rect x="204" y="226" width="52" height="56" rx="6"/>
+      <rect x="384" y="226" width="52" height="56" rx="6"/><rect x="448" y="226" width="52" height="56" rx="6"/>
+    </g>
+    <rect x="290" y="222" width="60" height="88" rx="6" fill="#8f0e21"/>
+    <rect x="298" y="230" width="44" height="40" rx="4" fill="url(#glass)"/>
+    <circle cx="338" cy="282" r="3" fill="#ffd36b"/>
+    <rect x="276" y="310" width="88" height="10" fill="#8d989e"/>
+    <g fill="#ffe7a8"><rect x="38" y="350" width="70" height="8" rx="4"/><rect x="200" y="372" width="70" height="8" rx="4"/><rect x="420" y="350" width="70" height="8" rx="4"/></g>
+    <rect x="590" y="250" width="40" height="22" rx="3" fill="#fff"/><text x="610" y="266" text-anchor="middle" font-family="Work Sans, sans-serif" font-weight="700" font-size="13" fill="#4a3f42">P</text>
+  </svg>
+</header>
+
+<section class="band facts" aria-label="At a glance">
+  <div><strong>Open daily</strong>6 a.m. – 2 p.m.</div>
+  <div><strong>Breakfast all day</strong>Table and counter service</div>
+  <div><strong>250 Franklin St</strong>Worcester, MA 01604</div>
+</section>
+
+<section class="band" id="menu">
+  <div class="wrap">
+    <h2>What's cooking</h2>
+    <p>Diner breakfast the way regulars expect it, plus homemade lunches and baked goods.</p>
+    <div class="menu">
+      <section><h3>Breakfast, all day</h3><ul><li>Diner breakfast classics, served from open to close</li><li>Waffles — a favorite with kids</li><li>French fries on the side</li></ul></section>
+      <section><h3>Lunch</h3><ul><li>Homemade soups, including chili</li><li>Shaved rib eye sandwich with cream cheese and provolone</li><li>A loaded sub finished with homemade balsamic</li></ul></section>
+      <section><h3>From the bakery case</h3><ul><li>Muffins</li><li>Cookies</li><li>Specialty desserts baked by the family</li></ul></section>
+    </div>
+    <p class="small">The full menu and prices would go here once the diner shares them.</p>
+  </div>
+</section>
+
+<section class="band story" id="story">
+  <div class="wrap">
+    <h2>A Franklin Street fixture</h2>
+    <p>Generations of Worcester have started the day at the Kenmore. It has outlasted a blizzard, a fire next door and a full rebuild, and it is still serving eggs in the shadow of I-290.</p>
+    <div class="tl">
+      <div><b>1965</b>The Kenmore opens on Franklin Street.</div>
+      <div><b>1974</b>The Yantsides family takes over and runs it for 50 years.</div>
+      <div><b>2001</b>Reopens after being rebuilt following the 1999 Cold Storage fire demolition.</div>
+      <div><b>Today</b>New owner Christon Paddock keeps breakfast the same and adds homemade lunch.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visit">
+  <div class="wrap visit">
+    <div>
+      <h2>Come on in</h2>
+      <dl>
+        <dt>Address</dt><dd>250 Franklin St, Worcester, MA 01604</dd>
+        <dt>Phone</dt><dd><a href="tel:+15087925125">(508) 792-5125</a></dd>
+        <dt>Hours</dt><dd>Open daily, 6 a.m. – 2 p.m.</dd>
+        <dt>Parking</dt><dd>Under Interstate 290 — look for the signs.</dd>
+      </dl>
+      <p class="small">Hours shown as last reported; please call to confirm.</p>
+    </div>
+    <div>
+      <h2>Takeout</h2>
+      <p>Call ahead and we'll have it ready at the counter.</p>
+      <div class="btns"><a class="btn" style="background:var(--red);color:#fff" href="tel:+15087925125">Call to order</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p><strong>Kenmore Diner</strong> · 250 Franklin St, Worcester, MA 01604 · (508) 792-5125</p>
+    <p>Sample design by <a href="https://kingxkoji.github.io/">Keirston Artis</a> — not the official site. Built as a free preview for the business to review.</p>
+  </div>
+</footer>
+</body>
+</html>
